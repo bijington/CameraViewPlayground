@@ -1,0 +1,123 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="CameraViewPlayground.CameraPage"
+    BackgroundColor="#171323" Shell.NavBarIsVisible="False">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#F5F1FF"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#362C4D"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="BackgroundColor" Value="#362C4D"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="TitleColor" Value="#C9BCE8"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid Padding="16,12" RowDefinitions="Auto,*,Auto,Auto,Auto,Auto" RowSpacing="10">
+        <VerticalStackLayout Spacing="2">
+            <Label Text="CAMERAVIEW / 9.0" FontSize="11" TextColor="#B99AFF" CharacterSpacing="2"/>
+            <Label Text="Camera Playground" FontSize="26" FontAttributes="Bold"/>
+            <Label Text="Analyse • Transform • Capture" TextColor="#C9BCE8" FontSize="13"/>
+        </VerticalStackLayout>
+        <Border Grid.Row="1"
+            Stroke="#66538E"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 18"
+            Padding="0">
+            <Grid IsClippedToBounds="True">
+                <toolkit:CameraView x:Name="Camera"/>
+                <Border
+                    VerticalOptions="Start"
+                    HorizontalOptions="Start"
+                    Margin="12"
+                    BackgroundColor="#CC171323"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="10,6"
+                    InputTransparent="True">
+                    <Label x:Name="LiveLabel" Text="READY" FontSize="11" TextColor="#9CF1BD"/>
+                </Border>
+                <Grid
+                    VerticalOptions="End"
+                    Margin="10"
+                    BackgroundColor="#DD171323"
+                    Padding="12"
+                    RowDefinitions="Auto,Auto"
+                    InputTransparent="True">
+                    <Label
+                        x:Name="AnalysisLabel"
+                        Text="Point at a QR code"
+                        FontAttributes="Bold"
+                        MaxLines="2"
+                        LineBreakMode="TailTruncation"/>
+                    <Label Grid.Row="1"
+                        x:Name="LightLabel"
+                        Text="Light —"
+                        FontSize="12"
+                        TextColor="#C9BCE8"/>
+                </Grid>
+                <Grid
+                    x:Name="ResultPanel"
+                    IsVisible="False"
+                    BackgroundColor="#171323"
+                    RowDefinitions="*,Auto"
+                    Padding="8">
+                    <Image x:Name="ResultImage" Aspect="AspectFit"/>
+                    <VerticalStackLayout Grid.Row="1" Spacing="4">
+                        <Label x:Name="ResultLabel" FontSize="12"/>
+                        <Button Text="Back to live camera" Clicked="BackClicked"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <VerticalStackLayout x:Name="PreviewOptions">
+                <Label Text="LIVE PREVIEW" FontSize="10" TextColor="#B99AFF"/>
+                <Picker x:Name="PreviewPicker" SelectedIndexChanged="PreviewChanged"/>
+            </VerticalStackLayout>
+            <VerticalStackLayout x:Name="PhotoOptions" Grid.Column="1">
+                <Label Text="PHOTO EFFECT" FontSize="10" TextColor="#B99AFF"/>
+                <Picker x:Name="PhotoPicker" SelectedIndexChanged="PhotoChanged"/>
+            </VerticalStackLayout>
+        </Grid>
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="Real-time analysis" FontAttributes="Bold"/>
+                <Label Text="QR codes + brightness" FontSize="11" TextColor="#C9BCE8"/>
+            </VerticalStackLayout>
+            <Switch Grid.Column="1"
+                x:Name="AnalysisSwitch"
+                IsToggled="True"
+                OnColor="#9569FF"
+                Toggled="AnalysisToggled"/>
+        </Grid>
+        <Grid Grid.Row="4" ColumnDefinitions="*,2*,*" ColumnSpacing="8">
+            <Button x:Name="StartButton" Text="Start" Clicked="StartClicked"/>
+            <Button Grid.Column="1"
+                x:Name="CaptureButton"
+                Text="Capture"
+                BackgroundColor="#7951E8"
+                FontAttributes="Bold"
+                IsEnabled="False"
+                Clicked="CaptureClicked"/>
+            <Button Grid.Column="2"
+                x:Name="ShareButton"
+                Text="Share"
+                IsEnabled="False"
+                Clicked="ShareClicked"/>
+        </Grid>
+        <Label Grid.Row="5"
+            x:Name="StatusLabel"
+            Text="Camera access stays on your device."
+            FontSize="11"
+            TextColor="#C9BCE8"
+            MaxLines="3"/>
+    </Grid>
+</ContentPage>
